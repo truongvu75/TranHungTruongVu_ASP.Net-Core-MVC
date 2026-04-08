@@ -1,0 +1,125 @@
+﻿@model List<OrderDetailViewInfo>
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    decimal grandTotal = 0;
+}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Giỏ hàng của bạn</h3>
+
+        <a href="~/Cart/ClearCart" class="btn btn-outline-danger">
+            <i class="bi bi-trash"></i> Clear Cart
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Giỏ hàng đang trống.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Đơn vị</th>
+                        <th>Số lượng</th>
+                        <th>Giá bán</th>
+                        <th>Tổng tiền</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var total = item.Quantity * item.SalePrice;
+                        grandTotal += total;
+
+                        <tr>
+                            <td style="width:100px">
+                                <img src="~/images/products/nophoto.png"
+                                     class="img-thumbnail"
+                                     style="width:80px;height:80px;object-fit:cover;" />
+                            </td>
+                            <td class="text-start">@item.ProductName</td>
+                            <td>@item.Unit</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.SalePrice.ToString("N0")đ</td>
+                            <td><strong>@total.ToString("N0")đ</strong></td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-primary" href="~/Cart/EditCartItem?productId=@item.ProductID" onclick="openModal(event, this)">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="btn btn-sm btn-danger" href="~/Cart/DeleteCartItem?productId=@item.ProductID">
+                                    <i class="bi bi-dash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr class="table-secondary">
+                        <td colspan="5" class="text-end fw-bold">Tổng cộng:</td>
+                        <td colspan="2" class="fw-bold text-danger" style="font-size: 1.2rem;">
+                            @grandTotal.ToString("N0")đ
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="~/" class="btn btn-link text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
+            </a>
+            <a href="~/Order/Create" class="btn btn-success btn-lg px-5 shadow-sm">
+                <i class="bi bi-bag-check-fill"></i> ĐẶT MUA NGAY
+            </a>
+        </div>
+    }
+</div>
+
+<script>
+    function updateCartItem(event, form) {
+            event.preventDefault();
+
+            const formData = new FormData(form); //Lấy dữ liệu từ form
+
+            fetch('/Cart/UpdateCartItem', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Lỗi khi cập nhật giỏ hàng');
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.code === 0) {
+                    alert(result.message);
+                } else {
+                    // Đóng Bootstrap modal
+                    const modalElement = document.getElementById('dialogModal');
+                    const modalInstance = bootstrap.Modal.getInstance(modalElement)
+                                           || new bootstrap.Modal(modalElement);
+                    modalInstance.hide();
+                    window.location.reload(); // Load lại trang để cập nhật giỏ hàng
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi cập nhật giỏ hàng');
+            });
+        }
+
+</script>

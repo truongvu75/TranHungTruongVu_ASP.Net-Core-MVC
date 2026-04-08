@@ -1,0 +1,37 @@
+﻿@model int
+@{
+    Layout = null;
+}
+<div class="modal-header text-bg-info">
+    <strong class="modal-title">
+        Chọn người giao hàng
+    </strong>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+    <form method="post" id="formShippingOrder"
+          onsubmit="shippingOrder(event, this)">
+
+        <input type="hidden" name="id" value="@Model" />
+
+        <div class="row">
+            <div class="col-12">
+                <label class="form-label">Người giao hàng</label>
+                <select class="form-select" name="shipperId" asp-items="await SelectListHelper.Shippers()">
+                </select>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" form="formShippingOrder">
+        <i class="bi bi-truck"></i> Chuyển giao hàng
+    </button>
+    <button type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+        Đóng
+    </button>
+</div>

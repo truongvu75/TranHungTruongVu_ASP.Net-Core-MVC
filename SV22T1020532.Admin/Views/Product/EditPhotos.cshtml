@@ -1,0 +1,95 @@
+﻿
+@{
+    ViewBag.Title = "Chỉnh sửa ảnh sản phẩm";
+}
+
+<div class="container-fluid">
+
+    <div class="card card-light">
+
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="fa-solid fa-images me-2"></i>
+                Quản lý ảnh sản phẩm
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Upload -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    Thêm ảnh mới
+                </label>
+
+                <input type="file"
+                       class="form-control"
+                       multiple>
+            </div>
+
+
+            <!-- Gallery -->
+            <div class="row">
+
+                <!-- Photo -->
+                <div class="col-md-3 mb-4">
+
+                    <div class="card">
+
+                        <img src="https://via.placeholder.com/300"
+                             class="card-img-top"
+                             style="height:200px; object-fit:cover;">
+
+                        <div class="card-body">
+
+                            <label>Mô tả</label>
+                            <input class="form-control mb-2"
+                                   placeholder="Mô tả ảnh">
+
+                            <label>Thứ tự</label>
+                            <input type="number"
+                                   class="form-control mb-3"
+                                   value="1">
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="checkbox">
+                                <label class="form-check-label">
+                                    Ẩn ảnh
+                                </label>
+                            </div>
+
+                            <button class="btn btn-danger w-100">
+                                <i class="fa fa-trash me-1"></i>
+                                Xóa ảnh
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- copy block để loop -->
+
+            </div>
+
+        </div>
+
+
+        <div class="card-footer text-end">
+
+            <a asp-action="Detail" asp-route-id=""
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <button class="btn btn-success">
+                <i class="fa fa-save me-1"></i>
+                Lưu thay đổi
+            </button>
+
+        </div>
+
+    </div>
+</div>

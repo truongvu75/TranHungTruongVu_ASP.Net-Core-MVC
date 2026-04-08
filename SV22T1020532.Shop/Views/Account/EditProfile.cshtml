@@ -1,0 +1,54 @@
+﻿@model Customer
+@{
+    Layout = null;
+}
+
+<div class="modal-header">
+    <strong class="modal-title">
+        Chỉnh sửa thông tin cá nhân
+    </strong>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+    <form id="formEditProfile" onsubmit="saveProfile(event, this)" method="post">
+
+        <div class="mb-2">
+            <label class="form-label fw-semibold">Tên khách hàng</label>
+            <input asp-for="CustomerName" class="form-control" required/>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label fw-semibold">Điện thoại</label>
+            <input asp-for="Phone" class="form-control" required/>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label fw-semibold">Email</label>
+            <input asp-for="Email" class="form-control" required/>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label fw-semibold">Địa chỉ</label>
+            <input asp-for="Address" class="form-control" required/>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label fw-semibold">Tỉnh/Thành</label>
+            <select asp-for="Province" class="form-select" asp-items="@ViewBag.ProvinceList" required>
+                
+            </select>
+        </div>
+
+    </form>
+</div>
+
+<div class="modal-footer">
+    <button type="submit" class="btn btn-primary" form="formEditProfile">
+        Lưu
+    </button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        Đóng
+    </button>
+</div>
+

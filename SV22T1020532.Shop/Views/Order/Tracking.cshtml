@@ -1,0 +1,106 @@
+﻿@model PagedResult<OrderCustomerViewModel>
+
+@{
+    ViewBag.Title = "Theo dõi đơn hàng";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container d-flex justify-content-between">
+    <h4>Theo dõi đơn hàng</h4>
+    <p class="small text-muted">Tìm thấy @Model.RowCount đơn hàng</p>
+</div>
+
+
+@if (Model.RowCount <= 0)
+{
+    <div class="alert alert-info">
+        Bạn chưa có đơn hàng nào.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover text-center">
+        <thead class="table-info">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Tùy chọn</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.DataItems)
+            {
+                <tr>
+                    <td>#@item.OrderID</td>
+                    <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                    <td class="fw-bold text-danger">@item.TotalAmount.ToString("N0") đ</td>
+                    <td>
+                        @if (item.Status == OrderStatusEnum.New)
+                        {
+                            <span class="badge bg-info">
+                                Chờ xác nhận
+                            </span>
+                        }
+                        @if (item.Status == OrderStatusEnum.Accepted)
+                        {
+                            <span class="badge bg-primary">
+                                Đã được xác nhận
+                            </span>
+                        }
+                        @if (item.Status == OrderStatusEnum.Shipping)
+                        {
+                            <span class="badge bg-secondary">
+                                Đang giao hàng
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Detail"
+                           asp-route-id="@item.OrderID" 
+                           class="btn btn-sm btn-outline-primary">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="card-footer">
+        <ul class="pagination justify-content-center mb-0">
+            @foreach (var p in Model.GetDisplayPages())
+            {
+                if (p.IsCurrent)
+                {
+                    <li class="page-item active">
+                        <a class="page-link">@p.Page</a>
+                    </li>
+                }
+                else if (p.IsEllipsis)
+                {
+                    <li class="page-item">
+                        <a class="page-link">...</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="~/Order/History?page=@p.Page">
+                            @p.Page
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+}

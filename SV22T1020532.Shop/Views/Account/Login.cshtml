@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>LiteCommerce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons.min.css" />
+</head>
+
+<body class="bg-body-secondary d-flex align-items-center justify-content-center" style="min-height:100vh;">
+
+    <div class="card shadow" style="width: 100%; max-width: 360px;">
+        <div class="card-body">
+
+            <h4 class="text-center mb-4">
+                <b>TruongVu</b> Shop
+            </h4>
+
+            <form action="~/Account/Login" method="post">
+
+                <div class="mb-3">
+                    <input name="username" value="@ViewBag.UserName"
+                           type="email" class="form-control" placeholder="Email" autofocus />
+                </div>
+
+                <div class="mb-3">
+                    <input name="password"
+                           type="password" class="form-control" placeholder="Password" />
+                </div>
+
+                <div class="mb-2">
+                    @Html.ValidationMessage("Error", new { @class = "text-danger small" })
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <span class="small">
+                    Chưa có tài khoản?
+                    <a href="/Account/Register" class="fw-bold text-decoration-none">Đăng ký</a>
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+﻿@model Customer
+@{
+    ViewBag.Title = "Thông tin tài khoản";
+}
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="bg-secondary p-4 text-white">
+        <div class="d-flex align-items-center">
+            <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center shadow"
+                 style="width: 70px; height: 70px;">
+                <i class="bi bi-person-fill fs-1"></i>
+            </div>
+            <div class="ms-3">
+                <h4 class="mb-0 fw-bold">@Model.CustomerName</h4>
+
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="text-muted small">Họ và tên</label>
+                <div class="fw-bold border-bottom pb-2">@Model.CustomerName</div>
+            </div>
+            <div class="col-md-6">
+                <label class="text-muted small">Số điện thoại</label>
+                <div class="fw-bold border-bottom pb-2">@Model.Phone</div>
+            </div>
+            <div class="col-md-6">
+                <label class="text-muted small">Email</label>
+                <div class="fw-bold border-bottom pb-2">@Model.Email</div>
+            </div>
+            <div class="col-md-6">
+                <label class="text-muted small">Địa chỉ</label>
+                <div class="fw-bold border-bottom pb-2">@Model.Address</div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex justify-content-end gap-2">
+            <a href="~/Account/EditProfile"
+               class="btn btn-primary"
+               onclick="openModal(event, this)">
+                <i class="bi bi-pencil"></i>
+                Chỉnh sửa thông tin
+            </a>
+
+            <a href="/Account/ChangePassword"
+               class="btn btn-light rounded-pill px-4 border">
+                Đổi mật khẩu
+            </a>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+  
